@@ -1,0 +1,14 @@
+# Firebase
+com.google.firebase.app
+com.google.firebase.analytics
+com.google.firebase.app-check
+com.google.firebase.auth
+com.google.firebase.crashlytics
+com.google.firebase.database
+com.google.firebase.firestore
+com.google.firebase.functions
+com.google.firebase.installations
+com.google.firebase.messaging
+com.google.firebase.remote-config
+com.google.firebase.storage
+com.google.firebase.firebaseai
