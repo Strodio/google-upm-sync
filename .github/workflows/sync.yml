@@ -25,3 +25,4 @@ jobs:
         run: bash scripts/sync.sh
         env:
           NPM_REGISTRY: ${{ vars.NPM_REGISTRY }}
+          SYNC_COUNT: ${{ vars.SYNC_COUNT }}

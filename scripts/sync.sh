@@ -3,6 +3,7 @@ set -e
 
 GOOGLE_REGISTRY="https://dl.google.com/games/registry/unity/"
 ARCHIVE="https://developers.google.com/unity/archive"
+SYNC_COUNT=${SYNC_COUNT:-3}
 TMPDIR=$(mktemp -d)
 trap 'rm -rf "$TMPDIR"' EXIT
 
@@ -19,16 +20,16 @@ for pkg in "${PACKAGES[@]}"; do
   echo ""
   echo "=== $pkg ==="
 
-  ALL_VERSIONS=$(echo "$ARCHIVE_HTML" | grep -oP "${pkg}-\K\d+\.\d+\.\d+(?=\.tgz)" | sort -Vu)
+  TARGET_VERSIONS=$(echo "$ARCHIVE_HTML" | grep -oP "${pkg}-\K\d+\.\d+\.\d+(?=\.tgz)" | sort -Vu | tail -"$SYNC_COUNT")
 
-  if [ -z "$ALL_VERSIONS" ]; then
+  if [ -z "$TARGET_VERSIONS" ]; then
     echo "  No versions found, skipping"
     continue
   fi
 
   PUBLISHED=$(npm view "$pkg" versions --json 2>/dev/null | jq -r '.[]' 2>/dev/null || true)
 
-  for ver in $ALL_VERSIONS; do
+  for ver in $TARGET_VERSIONS; do
     if echo "$PUBLISHED" | grep -qF "\"$ver\"" || echo "$PUBLISHED" | grep -qFx "$ver"; then
       echo "  $pkg@$ver already published, skipping"
       continue
